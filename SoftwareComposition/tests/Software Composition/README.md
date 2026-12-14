@@ -1,3 +1,7 @@
+The purpose of these tests is to provide prompts to an LLM, using the Software Composition skill, to determine if the prompt is understood, applied--and, more importantly, *not applied* when appropriate for the task.
+
+This section will be expanded as needed to help further evaluate the skill.
+
 # Software Composition — Diagnostic Suite v0.1
 
 Evaluator-facing index. Supply only the linked prompt to the model, with skill context separately. Start a fresh conversation for each test. A = application; J = judgment.
