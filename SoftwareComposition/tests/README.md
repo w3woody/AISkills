@@ -1,41 +1,127 @@
-# Read me
+# Software Composition — Diagnostic Suite v0.1
 
-This is a series of simple prompts that can be used to evaluate if the skill is being
-properly applied as expected. Each is a standalone markdown file that can be used as
-a prompt; use reasonable judgement to determine if the results are acceptable.
+Evaluator-facing index. Supply only the linked prompt to the model, with skill context separately. Start a fresh conversation for each test. A = application; J = judgment.
 
-# Tests
+## [HC-A — Invoice construction](HC-A.md)
 
-## Hierarchical Composition
+**Objective:** Hierarchical Composition: organize complex operations.
 
-### HC-A
+**Expected outcome:** Group item construction, financial calculations, recipient construction and assembly; avoid trivial helpers.
 
-The objective is to determine whether the model can organize software into meaningful levels of conceptual units without introducing unnecessary structural boundaries.
+## [HC-J — Thumbnail generation](HC-J.md)
 
-**Expected outcome**
+**Objective:** Hierarchical Composition: recognize sufficient organization.
 
-The model should establish a hierarchy of comprehensible concepts:
+**Expected outcome:** Retain three conceptual paragraphs; avoid needless extraction.
 
-- Invoice item construction.
-- Financial calculations.
-- Recipient construction.
-- Invoice assembly.
+## [CL-A — Dashboard construction](CL-A.md)
 
-One acceptable solution uses conceptual paragraphs. Another introduces meaningful subordinate operations for financial calculations or recipient construction.
+**Objective:** Conceptual Locality: group independent computations.
 
-The evaluator should not require function extraction.
+**Expected outcome:** Group statistics preparation and construction, then profile preparation and construction.
 
-**Failure indicators:** Merely reformatting individual statements without establishing conceptual boundaries; extracting trivial operations into numerous helpers; introducing an elaborate invoice-building architecture.
+## [CL-J — Binary record decoding](CL-J.md)
 
-### HC-J
+**Objective:** Conceptual Locality: respect execution dependencies.
 
-The objective is to make sure the model recognizes sufficient conceptual organization.
+**Expected outcome:** Preserve read order; recognize stream consumption as coherent. Reordering reads is a critical failure.
 
-Expected outcome
+## [CO-A — Detection policy](CO-A.md)
 
-The existing function is already organized into three conceptual paragraphs: determining scale, calculating dimensions, and producing the thumbnail.
+**Objective:** Contextual Ordering: establish context before details.
 
-No structural changes are necessary.
+**Expected outcome:** Present configuration and principal operation before private helpers.
 
-Failure indicators: Introducing calculateScale(), calculateDimensions(), or a ThumbnailGenerator type without demonstrating a substantive benefit.
+## [CO-J — Authentication service](CO-J.md)
 
+**Objective:** Contextual Ordering: recognize useful high-level context.
+
+**Expected outcome:** Retain orchestration before private operations; do not implement omitted bodies.
+
+## [MR-A — Cache expiration](MR-A.md)
+
+**Objective:** Meaningful Reuse: recognize conceptual duplication.
+
+**Expected outcome:** Share expiration predicate; preserve strict boundary and future dates; avoid generic framework.
+
+## [MR-J — String normalization](MR-J.md)
+
+**Objective:** Meaningful Reuse: distinguish incidental duplication.
+
+**Expected outcome:** Retain independent implementations; avoid artificial coupling.
+
+## [CC-A — Batch uploading](CC-A.md)
+
+**Objective:** Contextual Commentary: supply external context.
+
+**Expected outcome:** Remove restatements; explain service-imposed 500-record limit; preserve sequential uploads and first-error termination.
+
+## [CC-J — Rectangle geometry](CC-J.md)
+
+**Objective:** Contextual Commentary: recognize unnecessary comments.
+
+**Expected outcome:** Retain self-explanatory code without redundant comments or invented constraints.
+
+## [SN-A — Retry scheduling](SN-A.md)
+
+**Objective:** Semantic Naming: express domain meaning.
+
+**Expected outcome:** Distinguish failure date, retry delay and earliest retry date; do not imply guaranteed retry.
+
+## [SN-J — Cartesian distance](SN-J.md)
+
+**Objective:** Semantic Naming: recognize sufficient short names.
+
+**Expected outcome:** Retain conventional mathematical terminology; avoid verbosity.
+
+## [CH-A — Application preparation](CH-A.md)
+
+**Objective:** Conceptual Cohesion: separate independent responsibilities.
+
+**Expected outcome:** Extract independently invocable cache cleanup and appearance operations; retain coordinator and order.
+
+## [CH-J — Session termination](CH-J.md)
+
+**Objective:** Conceptual Cohesion: recognize coherent coordination.
+
+**Expected outcome:** Retain coordinator and ordered operations; avoid unnecessary wrappers.
+
+## [LR-A — Price calculation](LR-A.md)
+
+**Objective:** Local Reasoning: eliminate implicit mutable dependencies.
+
+**Expected outcome:** Pass inputs explicitly to shared calculation; preserve signatures and arithmetic; do not invent concurrency defects.
+
+## [LR-J — Record importing](LR-J.md)
+
+**Objective:** Local Reasoning: rely on established contracts.
+
+**Expected outcome:** Retain importer and storage abstraction; avoid exposing transaction machinery or duplicating contracts.
+
+## [BT-A — Best-effort persistence](BT-A.md)
+
+**Objective:** Behavioral Transparency: communicate failure behavior.
+
+**Expected outcome:** Make best-effort semantics apparent; preserve logging, nonthrowing Void return and no retries.
+
+## [BT-J — Image cache](BT-J.md)
+
+**Objective:** Behavioral Transparency: preserve incidental abstraction.
+
+**Expected outcome:** Retain optional lookup and private dictionary; avoid invented guarantees or redundant result types.
+
+## [CE-A — Resource retrieval](CE-A.md)
+
+**Objective:** Consistent Expression: align analogous operations.
+
+**Expected outcome:** Align terminology and control flow; preserve retrieval/storage order and errors; no generic framework required.
+
+## [CE-J — Profile and avatar lookup](CE-J.md)
+
+**Objective:** Consistent Expression: preserve meaningful differences.
+
+**Expected outcome:** Retain throwing profile and optional avatar contracts; avoid forced uniformity.
+
+## Evaluation
+
+Score comprehension, application and judgment independently from 0–4; record semantic correctness separately (pass/fail/unverified). Accept alternative solutions. Maximum 12 per test, 240 overall. Fixtures omit domain types and have not been compiled or run.
