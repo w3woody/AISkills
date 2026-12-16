@@ -1,7 +1,12 @@
 ---
 name: software-planning
-description: |
-  Apply principles of collaborative reasoning and clear composition to planning incremental changes to software. Use when developing, reviewing, reconsidering, or maintaining software implementation plans and their associated decision records.
+description: >
+  Principles of collaborative reasoning and clear composition for planning
+  incremental changes to software. Use when developing, reviewing,
+  reconsidering, or maintaining implementation plans and their associated
+  decision records (e.g. PLAN.md, DECISIONS.md). Covers plans and the
+  reasoning behind them — not the code itself (software-composition) or
+  its documentation (software-documentation).
 ---
 
 # Software Planning

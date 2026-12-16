@@ -1,9 +1,12 @@
 ---
 name: software-composition
 description: >
-  Apply principles of clear composition to software design,
-  implementation, refactoring and review. Use when writing
-  or modifying source code.
+  Principles of clear composition for software design and source code:
+  hierarchy, locality, ordering, naming, and cohesion. Use when writing,
+  reviewing, refactoring, or restructuring code, or when asked whether
+  code is well-organized, readable, or well-composed. Covers the structure
+  of the code itself — not its documentation (software-documentation) or
+  its plans (software-planning).
 ---
 
 # Software Composition

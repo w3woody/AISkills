@@ -1,10 +1,12 @@
 ---
 name: software-documentation
 description: >
-  Apply principles of clear composition to documentation,
-  including the documentation of interfaces, API contracts,
-  modules and classes. Use when writing or reviewing 
-  software documentation.
+  Principles of clear composition for software documentation, including
+  the documentation of interfaces, API contracts, modules, and classes.
+  Use when writing, reviewing, or restructuring doc comments, READMEs, or
+  API docs. Covers the explanation of software — not the structure of the
+  code itself (software-composition) or plans for changing it
+  (software-planning).
 ---
 
 # Software Documentation
