@@ -53,22 +53,22 @@ Evaluate the quality of the resulting composition, not the number of principles 
 
 # Principles of Composition
 
-- [Hierarchical Composition](reference/hierarchical-composition.md): Prefer organizing software into successive levels of coherent conceptual units, each presenting a manageable number of ideas that the reader can comprehend as a whole.
+- [Hierarchical Composition](references/hierarchical-composition.md): Prefer organizing software into successive levels of coherent conceptual units, each presenting a manageable number of ideas that the reader can comprehend as a whole.
 
-- [Conceptual Locality](reference/conceptual-locality.md): Prefer arranging conceptually related operations together, minimizing the interleaving of independent ideas so that the reader can understand each without retaining unrelated information.
+- [Conceptual Locality](references/conceptual-locality.md): Prefer arranging conceptually related operations together, minimizing the interleaving of independent ideas so that the reader can understand each without retaining unrelated information.
 
-- [Contextual Ordering](reference/contextual-ordering.md): Prefer presenting concepts in an order that establishes the context necessary to understand subsequent concepts, allowing the reader to construct an accurate mental model incrementally.
+- [Contextual Ordering](references/contextual-ordering.md): Prefer presenting concepts in an order that establishes the context necessary to understand subsequent concepts, allowing the reader to construct an accurate mental model incrementally.
 
-- [Meaningful Reuse](reference/meaningful-reuse.md): Prefer consolidating substantially repeated behavior into shared conceptual units when doing so reduces the effort to understand, maintain, and modify the software.
+- [Meaningful Reuse](references/meaningful-reuse.md): Prefer consolidating substantially repeated behavior into shared conceptual units when doing so reduces the effort to understand, maintain, and modify the software.
 
-- [Contextual Commentary](reference/contextual-commentary.md): Commentary (code comments) should supply the context that the reader needs, at the level of abstraction and at the point in the composition where that context is needed, with no more detail than is useful and no less than is necessary.
+- [Contextual Commentary](references/contextual-commentary.md): Commentary (code comments) should supply the context that the reader needs, at the level of abstraction and at the point in the composition where that context is needed, with no more detail than is useful and no less than is necessary.
 
-- [Semantic Naming](reference/semantic-naming.md): Prefer names that accurately communicate the meaning and role of the concepts they represent at the level of abstraction in which they are used.
+- [Semantic Naming](references/semantic-naming.md): Prefer names that accurately communicate the meaning and role of the concepts they represent at the level of abstraction in which they are used.
 
-- [Conceptual Cohesion](reference/conceptual-cohesion.md): Prefer composing conceptual units whose constituent elements collectively express a coherent purpose or responsibility.
+- [Conceptual Cohesion](references/conceptual-cohesion.md): Prefer composing conceptual units whose constituent elements collectively express a coherent purpose or responsibility.
 
-- [Local Reasoning](reference/local-reasoning.md): Prefer composing software so that individual conceptual units can be understood using their immediate context and the established contracts of their dependencies.
+- [Local Reasoning](references/local-reasoning.md): Prefer composing software so that individual conceptual units can be understood using their immediate context and the established contracts of their dependencies.
 
-- [Behavioral Transparency](reference/behavioral-transparency.md): Prefer expressing software so that its significant behavior, guarantees, and consequences are apparent at the appropriate level of abstraction.
+- [Behavioral Transparency](references/behavioral-transparency.md): Prefer expressing software so that its significant behavior, guarantees, and consequences are apparent at the appropriate level of abstraction.
 
-- [Consistent Expression](reference/consistent-expression.md): Prefer expressing conceptually equivalent ideas using consistent terminology, structure, and conventions, while preserving meaningful distinctions between concepts.
+- [Consistent Expression](references/consistent-expression.md): Prefer expressing conceptually equivalent ideas using consistent terminology, structure, and conventions, while preserving meaningful distinctions between concepts.
