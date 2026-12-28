@@ -1,12 +1,18 @@
-### Code Examples
+# Code Examples
 
-**Preference:** Prefer code examples that demonstrate coherent use cases through clearly composed software, illustrating the concepts and significant behavioral requirements necessary to use the API correctly.
+## Preference
 
-**Rationale:** Code examples allow the reader to relate abstract descriptions of an API to concrete operations and their relationships. A coherent example can establish an understanding of how several capabilities interact that may be difficult to acquire from isolated interface descriptions.
+Prefer code examples that demonstrate coherent use cases through clearly composed software, illustrating the concepts and significant behavioral requirements necessary to use the API correctly.
+
+## Rationale
+
+Code examples allow the reader to relate abstract descriptions of an API to concrete operations and their relationships. A coherent example can establish an understanding of how several capabilities interact that may be difficult to acquire from isolated interface descriptions.
 
 Poorly composed examples, unnecessary implementation complexity, and omitted behavioral requirements may obscure the concepts being demonstrated or lead the reader to construct an inaccurate mental model of the API.
 
-**Application:** Prefer developing examples around meaningful operations or use cases. Where appropriate, demonstrate the lifecycle of the API, including initialization, configuration, principal operations, resource ownership, cancellation, and termination.
+## Application
+
+Prefer developing examples around meaningful operations or use cases. Where appropriate, demonstrate the lifecycle of the API, including initialization, configuration, principal operations, resource ownership, cancellation, and termination.
 
 Apply the following principles of software composition to example code:
 
@@ -24,10 +30,17 @@ Use accompanying prose to establish the purpose of an example and explain signif
 
 Ensure that examples accurately represent the interfaces and behavior of the API. Identify pseudocode, omitted implementation details, and assumptions where they are necessary to understand the example.
 
-**Qualification:** An example need not constitute a complete executable program. A short fragment may communicate an individual concept more effectively than a complete application.
+## Qualification
+
+An example need not constitute a complete executable program. A short fragment may communicate an individual concept more effectively than a complete application.
 
 Conversely, do not omit initialization, synchronization, error handling, cleanup, or other significant operations when their absence would communicate an incorrect or misleading usage pattern.
 
 Do not introduce abstractions solely to demonstrate software composition principles. The composition of the example should serve the concept being illustrated.
 
-**Evaluation:** Does the example communicate a recognizable purpose? Can the reader understand how its constituent operations contribute to that purpose? Does it accurately demonstrate the significant requirements of using the API? Is incidental complexity minimized without concealing behavior necessary for correct use?
+## Evaluation
+
+- Does the example communicate a recognizable purpose?
+- Can the reader understand how its constituent operations contribute to that purpose?
+- Does it accurately demonstrate the significant requirements of using the API?
+- Is incidental complexity minimized without concealing behavior necessary for correct use?

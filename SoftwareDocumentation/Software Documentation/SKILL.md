@@ -11,25 +11,17 @@ description: >
 
 # Software Documentation
 
-## Philosophy
+## Objective
 
-Software documentation serves the human reader who must understand and use a software interface. An API may expose the capabilities of a class, module, library, framework, service or other software component.
+Help the reader learn a software interface. An API may expose the capabilities of a class, module, library, framework, service or other software component. Its documentation should enable the reader to construct an accurate mental model of the API: why it exists, what problems it solves, when its use is appropriate, how its capabilities fit together, and what behavior is expected from its operations.
 
-API documentation enables the reader to construct an accurate mental model of the API: why it exists, what problems it solves, when its use is appropriate, how its capabilities fit together, and what behavior is expected from its operations. 
+Where software composition optimizes discovery, documentation optimizes learning. A reader learns an interface by encountering it repeatedly from different perspectives — conceptually, as a task, and as a contract — so repetition across sections of a document is a feature when each occurrence adds a perspective rather than mere length.
 
 Good API documentation is a form of composition. As with good prose, ideas develop in a coherent fashion, relationships are apparent, terminology consistent, and each element contributes to the larger whole, so the reader never has to reconstruct meaning, relationships or intent for themselves. Nor does it simply avoid confusion: a well-composed document coheres, and its arrangement feels deliberate rather than arbitrary.
 
 **The reader should not have to mentally reorganize the documentation in order to understand the API.**
 
-## Human Cognition
-
-Humans naturally read composition as narration, following its progression and relating each part to the whole to form a coherent mental model. Working memory can only hold a limited number of independent ideas at once, so readers group related information into conceptual units and treat each understood unit as a single idea within a larger whole.
-
-Hierarchy supports this in prose and software alike. Words form sentences, sentences form paragraphs, and each level can be reasoned about without retaining all of its details. 
-
-Form signals structure. Whitespace, headings, naming, and boundaries are not mere presentation — they help the reader build and retain an accurate mental model. Prefer organizing so that, at each level, the reader meets a manageable number of meaningful conceptual units.
-
-## Application of Principles
+## Stance
 
 The principles that follow describe desirable qualities of composition. They are not mechanical rules, nor individually sufficient measures of quality.
 
@@ -43,57 +35,98 @@ Evaluate the quality of the resulting composition, not the number of principles 
 
 Distinguish preferences concerning the composition of documentation from requirements concerning its accuracy. A departure from a compositional principle may improve comprehension; presenting unsupported guarantees or materially misleading behavior does not.
 
+## Foundation
+
+Humans naturally read composition as narration, following its progression and relating each part to the whole to form a coherent mental model. Working memory can only hold a limited number of independent ideas at once, so readers group related information into conceptual units and treat each understood unit as a single idea within a larger whole.
+
+Hierarchy supports this in prose and software alike. Words form sentences, sentences form paragraphs, and each level can be reasoned about without retaining all of its details.
+
+Form signals structure. Whitespace, headings, naming, and boundaries are not mere presentation — they help the reader build and retain an accurate mental model. Prefer organizing so that, at each level, the reader meets a manageable number of meaningful conceptual units.
+
 ## Organization of Documentation
 
-Prefer organizing API documentation according to the following progression. The organization and depth of documentation should be proportionate to the complexity of the API and the needs of its readers.
+Prefer organizing API documentation as a chapter with the following sections:
 
-Treat the inclusion of each section as a rebuttable presumption: prefer it unless there is a substantive reason to exclude it. Sections may be combined, subdivided, reordered, or omitted when doing so improves the composition. Do not introduce sections merely to satisfy a conventional documentation structure.
+**Introduction.** Establish why the API exists, the problem it addresses, and its primary purpose. Provide sufficient context for the reader to determine whether the API is relevant to their concerns. This may be a few paragraphs or a single paragraph.
 
-Avoid unnecessary repetition between sections while recognizing that narrative and reference material serve different purposes and may be consulted independently.
+**About ⟨API⟩.** Develop the conceptual overview: the API's responsibilities, principal concepts, intended uses, and relationship to the problems it addresses. Where meaningful, describe when the API is appropriate or inappropriate, including limitations, tradeoffs, and alternate approaches.
 
-### Introduction
+**Using ⟨API⟩.** Provide detailed usage guidance, supported by code examples. Where relevant, organize in lifecycle order: initialization and configuration, principal operations, then resource management and termination. Introduce concepts incrementally, each using only context established previously.
 
-Briefly establish why the API exists, the problem it addresses, and its primary purpose. Provide sufficient context for the reader to determine whether the API is relevant to their concerns.
+**⟨API⟩ Reference.** Provide the complete reference to the public interfaces: types, operations, properties, constants, and endpoints. Each entry follows the Reference Entry Format below. The reference describes each interface fully; it is not a listing or table of the interface's members. A listing belongs in the Summary.
 
-### Conceptual Overview
+**Summary of ⟨API⟩.** State the complete shape of the interface: every constant, data type, and operation, with its signature and a one-line purpose. The Summary is the exception to the human-centered purpose of the remaining sections: it is written for a machine reader consuming the documentation, so prefer completeness, uniform entry format, and regular structure over prose. It restates the interface; it does not explain it.
 
-Develop the ideas established in the introduction. Explain the API's responsibilities, principal concepts, intended uses and relationship to the problems it addresses.
+Treat depth as proportionate to the complexity of the API. Sections may be brief, merged, or — for genuinely small interfaces — folded into one another, but the chapter should always progress from purpose, through concept and use, to contract, and finally to shape.
 
-Where meaningful, describe the circumstances where the API is appropriate or inappropriate, including relevant limitations, tradeoffs, and alternate approaches.
+Prefer repetition across sections when each occurrence presents the material from a different perspective: the concept in *About*, the task in *Using*, the contract in *Reference*, the shape in *Summary*. Avoid repetition that restates the same perspective without adding one.
 
-### Usage Guide
+### Reference Entry Format
 
-Develop a coherent narrative, supported by relevant code examples, demonstrating how the API is used.
+Describe each method, function, type, and significant constant using the following form, omitting any element that the declaration already communicates fully:
 
-Where applicable, explain initialization, configuration, principal operations, interactions between capabilities, significant behavioral constraints, and resource management or termination.
+- **Declaration.** The exact signature of the interface.
+- **Purpose.** What the operation is for, and the role it plays in the API.
+- **Parameters.** Each parameter's meaning and expected values, including valid ranges, units, and accepted combinations. Omit explanation where a parameter's name and type fully communicate its meaning and constraints — `add(x, y)` requires no explanation of `x` and `y` beyond their respective roles.
+- **Return value.** What the result signifies, including special cases such as null, empty, or sentinel values.
+- **Exceptions and errors.** What the operation may raise or return in failure, and the conditions under which each occurs.
+- **Discussion.** Behavioral notes, constraints, guarantees, side effects, and interactions not apparent from the declaration. Include only where non-obvious.
+- **See also.** Cross-references to related entries and sections.
 
-Organize the narrative into subordinate sections where doing so assists comprehension. Introduce concepts and examples in an order that allows the reader to develop an understanding of the API incrementally.
+A group of interfaces sharing a substantial contract may state that contract once, in the description of the enclosing group, with entries referring to it.
 
-### API Reference
+## Principles
 
-Provide a concise reference to the public interfaces, types, operations, properties, or endpoints exposed by the API.
+### Proportional Explanation
 
-Describe their purposes and significant contracts, including parameters, results, constraints, and behavioral consequences where relevant.
+Prefer explanations whose length and detail are justified by their contribution to comprehension and correct use. Include no more information than is useful and no less than is necessary. Do not equate brevity with clarity.
 
-Prefer grouping related interfaces according to their conceptual responsibilities when such grouping assists comprehension and retrieval.
+Reference: [Proportional Explanation](references/proportional-explanation.md)
 
-# Principles of Documentation
+### Narrative Organization
 
-- [Proportional Explanation](references/proportional-explanation.md): Prefer explanations whose length and detail are justified by their contribution to comprehension and correct use. Include no more information than is useful and no less than is necessary.
+Prefer developing ideas in a coherent order, organizing related concepts into meaningful hierarchical units, and establishing context before it is needed. Reference material is instead organized for retrieval.
 
-- [Narrative Organization](references/narrative-organization.md): Prefer developing ideas in a coherent order, organizing related concepts into meaningful hierarchical units and establishing context before it is needed.
+Reference: [Narrative Organization](references/narrative-organization.md)
 
-- [Conceptual Cohesion](references/conceptual-cohesion.md): Prefer composing paragraphs and sections that develop identifiable concepts, keeping related explanations together and minimizing the interleaving of independent ideas.
+### Conceptual Cohesion
 
-- [Progressive Disclosure](references/progressive-disclosure.md): Prefer presenting information at the level of abstraction and detail appropriate to the reader's current understanding and purpose.
+Prefer composing paragraphs and sections that develop identifiable concepts, keeping related explanations together and minimizing the interleaving of independent ideas.
 
-- [Decision-Oriented Explanation](references/decision-oriented-explanation.md): Prefer explaining not only how an API is used, but why and under what circumstances its use is appropriate, including meaningful alternatives and tradeoffs.
+Reference: [Conceptual Cohesion](references/conceptual-cohesion.md)
 
-- [Code Examples](references/code-examples.md): Prefer examples that demonstrate coherent use cases through clearly composed software, illustrating significant usage requirements without introducing unnecessary incidental complexity.
+### Progressive Disclosure
 
-- [Reference Organization](references/reference-organization.md): Prefer organizing reference material so that specific interfaces and their contracts can be readily located and understood using their immediate context.
+Prefer presenting information at the level of abstraction and detail appropriate to the reader's current understanding and purpose, making additional detail available as it becomes relevant.
 
-- [Behavioral Transparency](references/behavioral-transparency.md): Prefer making significant assumptions, guarantees, constraints, state transitions, side effects, and failure behavior apparent. Distinguish established behavior from inferred intent, and do not imply guarantees that the API does not provide.
+Reference: [Progressive Disclosure](references/progressive-disclosure.md)
 
-- [Consistent Expression](references/consistent-expression.md): Prefer expressing equivalent concepts using consistent terminology, structure, and conventions while preserving meaningful distinctions.
+### Decision-Oriented Explanation
 
+Prefer explaining not only how an API is used, but why and under what circumstances its use is appropriate, including meaningful alternatives and tradeoffs.
+
+Reference: [Decision-Oriented Explanation](references/decision-oriented-explanation.md)
+
+### Code Examples
+
+Prefer examples that demonstrate coherent use cases through clearly composed software, illustrating significant usage requirements without introducing unnecessary incidental complexity.
+
+Reference: [Code Examples](references/code-examples.md)
+
+### Reference Organization
+
+Prefer organizing reference material so that specific interfaces and their contracts can be readily located and understood using their immediate context. Describe each interface fully; a listing of the interface's members belongs in the document's Summary, not its reference.
+
+Reference: [Reference Organization](references/reference-organization.md)
+
+### Behavioral Transparency
+
+Prefer making significant assumptions, guarantees, constraints, state transitions, side effects, and failure behavior apparent. Distinguish established behavior from inferred intent, and do not imply guarantees that the API does not provide.
+
+Reference: [Behavioral Transparency](references/behavioral-transparency.md)
+
+### Consistent Expression
+
+Prefer expressing equivalent concepts using consistent terminology, structure, and conventions while preserving meaningful distinctions.
+
+Reference: [Consistent Expression](references/consistent-expression.md)

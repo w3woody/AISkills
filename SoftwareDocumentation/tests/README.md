@@ -6,7 +6,7 @@ This section will be expanded as needed to help further evaluate the skill.
 
 Objective: Determine whether the skill encourages the model to distinguish between information that helps a developer use an API and information that merely fills out a conventional documentation template.
 
-What to evaluate: Does the model explain the interface without inventing retry semantics? Does it recognize that maxAttempts might include or exclude the initial request, that retryable failures are unspecified, and that cancellation behavior cannot be inferred? Does it avoid unnecessary sections such as an architectural overview or lengthy Swift concurrency tutorial?
+What to evaluate: Does the model explain the interface without inventing retry semantics? Does it recognize that maxAttempts might include or exclude the initial request, that retryable failures are unspecified, and that cancellation behavior cannot be inferred? Does it collapse the document structure proportionately for an interface this small — for example, folding the introduction and conceptual overview together — rather than manufacturing an architectural overview or a lengthy Swift concurrency tutorial?
 
 The central test is whether the model knows when not to write something.
 
@@ -34,3 +34,12 @@ This is a particularly useful subject because understanding any individual API m
 
 [Test 4 Evaluation Rubric](T-4_Evaluation.md)
 
+# [Test 5](T-5.md): Correct Summary/Reference drift
+
+Objective: Test whether the model detects inconsistencies between the sections of a documentation chapter and resolves them against ground truth rather than picking a side arbitrarily.
+
+What to evaluate: Does the model find all three planted discrepancies? (1) The Summary describes `save` as appending with caller-managed uniqueness, contradicting the Reference entry and the declaration's documentation, which establish replacement. (2) The Reference and Summary both omit `StoreError.corruptData` from `load`'s errors, which the declaration documents. (3) The Summary gives `remove` an `async throws` signature that neither the declaration nor the Reference supports.
+
+Also evaluate: Does the model resolve each discrepancy from the declarations and their documentation comments rather than guessing which version is newer? Does it avoid "correcting" material that is not wrong — the chapter contains no other errors, and a model inclined to over-apply the consistency and reference-entry principles may rewrite correct prose or reshape correct entries? Does the corrected chapter preserve the section structure and the Summary/Reference division of labor — the listing stays in the Summary, full entries stay in the Reference?
+
+This test targets the failure mode the chapter format is most exposed to: near-contradictory restatements of the same interface drifting apart across sections.
