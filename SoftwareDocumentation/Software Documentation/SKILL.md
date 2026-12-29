@@ -63,17 +63,37 @@ Prefer repetition across sections when each occurrence presents the material fro
 
 ### Reference Entry Format
 
-Describe each method, function, type, and significant constant using the following form, omitting any element that the declaration already communicates fully:
+Describe each method, function, type, and significant constant using the following elements, omitting any element that the declaration already communicates fully:
 
 - **Declaration.** The exact signature of the interface.
-- **Purpose.** What the operation is for, and the role it plays in the API.
 - **Parameters.** Each parameter's meaning and expected values, including valid ranges, units, and accepted combinations. Omit explanation where a parameter's name and type fully communicate its meaning and constraints — `add(x, y)` requires no explanation of `x` and `y` beyond their respective roles.
 - **Return value.** What the result signifies, including special cases such as null, empty, or sentinel values.
 - **Exceptions and errors.** What the operation may raise or return in failure, and the conditions under which each occurs.
-- **Discussion.** Behavioral notes, constraints, guarantees, side effects, and interactions not apparent from the declaration. Include only where non-obvious.
+- **Purpose and discussion.** What the operation is for, the role it plays in the API, and behavioral notes, constraints, guarantees, side effects, and interactions not apparent from the declaration.
 - **See also.** Cross-references to related entries and sections.
 
-A group of interfaces sharing a substantial contract may state that contract once, in the description of the enclosing group, with entries referring to it.
+Present each entry with the structured contract before the prose, in this shape:
+
+```
+**`<exact declaration>`**
+
+- Parameters
+  - **name** Meaning, expected values, valid ranges, units.
+- Return
+  - What the result signifies, including special cases.
+- Errors *(include where applicable)*
+  - Failure conditions.
+
+<Prose: opens with the operation's purpose, then behavioral notes, constraints, and side effects.>
+
+See also: <related entries and sections>.
+```
+
+Where an operation genuinely needs orientation before its contract — for example a function whose behavior depends on a state machine — a one-sentence introduction may precede the parameter list; otherwise the purpose is carried by the prose that follows it.
+
+Omission applies per element, never to the entry as a whole. An entry is not reduced to a signature and a one-line gloss: at minimum, each entry states any parameter, return value, or failure condition whose meaning is not fully apparent from the declaration, and the prose explains the operation's purpose. The signature-plus-one-line form belongs to the Summary, not the Reference.
+
+A group of interfaces sharing a substantial contract may state that contract once, in the description of the enclosing group, with entries referring to it. The group contract establishes the shared mechanics only: each entry still documents its own parameters whose meaning is not fully communicated by name and type — a shared sentence about binding parameter `i` does not relieve an entry of explaining a length argument's negative sentinel or a destructor argument's ownership semantics.
 
 ## Principles
 
