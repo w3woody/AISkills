@@ -12,6 +12,12 @@ There are three separate directories:
 
 Within each directory is the core skill itself ("Software Composition", "Software Documentation", "Software Planning"), along with tests: test prompts and test vectors that can help in determining if the skill is having the desired effect.
 
+**Under active development**:
+
+- **SoftwarePRAuthoring** - A skill to summarize a Pull Request; that is, write a short executive summary of the changes made for others to review.
+- **SoftwareReview** - A skill to help review a Pull Request. This produces an executive summary, provides a detailed explanation of what changed, reviews the code for readability, provides a summary of the changes on a per-file basis (that ties back in with what changed), and provides a list of risks or potential hot spots that are worthy of attention.
+- **SoftareTeaching** - A skill to help aid the 'vibe coder' in understanding the code they're developing without slowing the 'vibe.' Provides a way for the AI agent to provide feedback or to aid the coder to understand the "how" and "why" code is being written, so to help the coder learn as they go. (This is how I learned to write code decades ago, using BASIC on a TRS-80 and typing in various examples; and to me this is the best way to learn: by experience building your own things.)
+
 ## Philosophy
 
 I strongly believe that software development is not just 'writing code.' It is an exercise in developing, expressing and transforming coherent mental models into working software. 
