@@ -1,14 +1,19 @@
-mkdir zip
+#!/bin/sh
+set -eu
+mkdir -p zip
+out="$PWD/zip"
 
-cd SoftwareComposition/Software\ Composition/
-zip -r ../../zip/softwarecomposition.zip .
-cd ../..
-
-cd SoftwareDocumentation/Software\ Documentation/
-zip -r ../../zip/softwaredocumentation.zip .
-cd ../..
-
-cd SoftwarePlanning/Software\ Planning/
-zip -r ../../zip/softwareplanning.zip .
-cd ../..
-
+while IFS=: read -r dir name; do
+	(
+		cd "$dir"
+		rm -f "$out/$name.zip"
+		zip -r "$out/$name.zip" . -x '.*' '*/.*'
+	)
+done <<'EOF'
+SoftwareComposition/Software Composition:softwarecomposition
+SoftwareDocumentation/Software Documentation:softwaredocumentation
+SoftwarePlanning/Software Planning:softwareplanning
+SoftwarePRAuthoring/Software PR Authoring:softwareprauthoring
+SoftwareReview/Software Review:softwarereview
+SoftwareTeaching/Software Teaching:softwareteaching
+EOF
